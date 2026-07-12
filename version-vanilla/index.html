@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Bar — Backbone.js + Vanilla JS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!--
+    Same structure as the jQuery version.
+    The difference is entirely in app.js — we use vanilla JS (querySelector,
+    addEventListener, classList) instead of jQuery ($, .on(), .addClass()).
+  -->
+  <div id="search-app"></div>
+
+  <!--
+    SCRIPT LOADING ORDER:
+    1. Underscore.js — Backbone's hard dependency
+    2. Backbone.js   — We configure it to NOT use jQuery (Backbone.$ = undefined)
+    3. app.js        — Our code, using vanilla DOM APIs instead of jQuery
+
+    NOTE: Backbone normally expects jQuery or Zepto for DOM manipulation.
+    Without jQuery, we override Backbone.View methods that rely on this.$(...)
+    and use native DOM methods instead.
+  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.13.7/underscore-min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/backbone.js/1.6.0/backbone-min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
